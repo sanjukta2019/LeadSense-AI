@@ -53,7 +53,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://leadsense-ai-frontend-jjl7.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -74,27 +75,6 @@ def health():
     return {"status": "healthy"}
 
 
-# Add a new lead
-# @app.post("/api/leads", response_model=LeadResponse)
-# def create_lead(
-#     lead: LeadCreate,
-#     db: Session = Depends(get_db)
-# ):
-#     new_lead = Lead(
-#         name=lead.name,
-#         email=lead.email,
-#         phone=lead.phone,
-#         company=lead.company,
-#         message=lead.message
-#     )
-
-#     db.add(new_lead)
-#     db.commit()
-#     db.refresh(new_lead)
-
-#     return new_lead
-
-# Add a new lead with duplicate detection
 @app.post("/api/leads", response_model=LeadResponse)
 def create_lead(
     lead: LeadCreate,
