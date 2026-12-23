@@ -1,0 +1,141 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.score-progress,
+.breakdown-track {
+  height: 9px;
+  background: #e9e5f2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.score-progress {
+  width: 220px;
+  margin: 12px 0 7px;
+}
+
+.score-progress > div,
+.breakdown-track > div {
+  height: 100%;
+  background: linear-gradient(90deg, #8060e8, #a58af5);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.score-display small {
+  color: #928da4;
+  font-size: 10px;
+}
+
+.section-subtitle {
+  margin: 25px 0 13px;
+  font-size: 13px;
+  color: #373449;
+}
+
+.intelligence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.intelligence-item {
+  background: #f7f5fc;
+  padding: 15px;
+  border-radius: 9px;
+  display: grid;
+  gap: 8px;
+}
+
+.intelligence-item span {
+  color: #89869b;
+  font-size: 10px;
+}
+
+.intelligence-item strong {
+  color: #51418d;
+  font-size: 13px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.breakdown-list {
+  display: grid;
+  gap: 16px;
+}
+
+.breakdown-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #777489;
+  font-size: 11px;
+}
+
+.breakdown-label strong {
+  color: #6048b0;
+}
+
+.requirements-list {
+  padding-left: 20px;
+  color: #69677a;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.ai-explanation {
+  background: #f7f5fc;
+  padding: 15px;
+  border-radius: 9px;
+  color: #69677a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.recommended-action {
+  margin-top: 20px;
+  padding: 17px;
+  border-radius: 9px;
+  background: #eee9ff;
+  border-left: 4px solid #7955df;
+}
+
+.recommended-action strong {
+  color: #6146b4;
+  font-size: 12px;
+}
+
+.recommended-action p {
+  color: #625c78;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .intelligence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .score-progress {
+    width: 150px;
+  }
+}

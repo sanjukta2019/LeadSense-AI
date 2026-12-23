@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Database
+*.db
+*.sqlite3
+
+# React
+node_modules/
+dist/
+
+# System
+.DS_Store
