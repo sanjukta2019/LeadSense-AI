@@ -15,7 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
-  LayoutDashboard, Copy, MessageCircle,
+  LayoutDashboard,
   Users,
   Activity, 
   BrainCircuit,
@@ -29,9 +29,7 @@ import {
   Search,
   Bell,
   TrendingUp,
-  Target,
-  Clock,
-  
+  Target,    
   X,
   Mail,
   Phone,
@@ -40,7 +38,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-const API = "http://localhost:8000";
+const API = "https://leadsense-ai-backend.onrender.com";
 
 function App() {
   const [leads, setLeads] = useState([]);
