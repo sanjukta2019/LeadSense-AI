@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from database import engine, Base, get_db
+from sqlalchemy import cast, String
+from sqlalchemy import extract, func
 from models import Lead, AppSettings
 from schemas import (
     LeadCreate,
@@ -362,10 +364,12 @@ def update_settings(
 # ANALYTICS BACKEND
 # ==========================================
 
+
 @app.get("/api/analytics/overview")
 def get_analytics_overview(
     db: Session = Depends(get_db)
-):
+    ):
+    
 
     # Total leads
     total_leads = db.query(
@@ -393,7 +397,9 @@ def get_analytics_overview(
     status_results = db.query(
         Lead.status,
         func.count(Lead.id)
-    ).group_by(Lead.status).all()
+    ).group_by(
+        Lead.status
+    ).all()
 
     status_distribution = {
         status: count
@@ -410,7 +416,7 @@ def get_analytics_overview(
         if total_leads > 0 else 0
     )
 
-    # Leads with AI analysis
+    # AI performance
     ai_scored_leads = db.query(Lead).filter(
         Lead.lead_score.isnot(None)
     ).count()
@@ -420,28 +426,32 @@ def get_analytics_overview(
     ).scalar()
 
     average_score = (
-        round(average_score, 2)
+        round(float(average_score), 2)
         if average_score is not None else 0
     )
 
-    # Monthly lead acquisition (SQLite)
+     
+
     monthly_results = db.query(
-        func.strftime("%Y-%m", Lead.created_at).label("month"),
-        func.count(Lead.id).label("total")
+        extract('year', Lead.created_at).label('year'),
+        extract('month', Lead.created_at).label('month'),
+        func.count(Lead.id).label('total')
     ).filter(
         Lead.created_at.isnot(None)
     ).group_by(
-        func.strftime("%Y-%m", Lead.created_at)
+        extract('year', Lead.created_at),
+        extract('month', Lead.created_at)
     ).order_by(
-        func.strftime("%Y-%m", Lead.created_at)
+        extract('year', Lead.created_at),
+        extract('month', Lead.created_at)
     ).all()
 
     monthly_leads = [
         {
-            "month": month,
+            "month": f"{int(year):04d}-{int(month):02d}",
             "total": count
         }
-        for month, count in monthly_results
+        for year, month, count in monthly_results
     ]
 
     return {
