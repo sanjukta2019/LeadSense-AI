@@ -967,7 +967,7 @@ const COLORS = ["#7952e9", "#38bdf8", "#34c38f", "#f59e0b"];
 
         <div className="settings-item">
           <label>AI Model</label>
-          <strong>Gemini 2.5 Flash</strong>
+          <strong>>Gemini 3.5 Flash-Lite</strong>
         </div>
 
         <div className="settings-item">
@@ -1002,7 +1002,7 @@ const COLORS = ["#7952e9", "#38bdf8", "#34c38f", "#f59e0b"];
 
         <div className="settings-item">
           <label>Database</label>
-          <strong>SQLite</strong>
+          <strong>PostgreSQL</strong>
         </div>
 
         <div className="settings-item">
